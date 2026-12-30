@@ -60,7 +60,7 @@ def page(path, title, description, body, jsonld=None, og_image="/img/libro-1.jpg
 {ld}
 </head>
 <body>
-<div class="barra">📦 Envíos a todo el país · Pagá con Mercado Pago</div>
+<div class="barra">📦 Envío incluido a todo el país · Pagá con Mercado Pago</div>
 <header class="top">
   <a class="marca" href="/">Facundo Batista</a>
   <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-abierto')"><span></span><span></span><span></span></button>
@@ -114,7 +114,7 @@ buy_box = f"""
 <div class="compra">
   <p class="precio">{PRICE}</p>
   <a class="btn" href="{buy_href()}">Comprar el libro</a>
-  <p class="nota">Pagás con Mercado Pago · Envíos a todo el país</p>
+  <p class="nota">Pagás con Mercado Pago · Envío incluido a todo el país</p>
 </div>"""
 
 # ---------- INICIO ----------
