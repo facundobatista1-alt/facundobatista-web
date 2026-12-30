@@ -1,0 +1,33 @@
+{
+  "domain": "https://facundobatista.com.ar",
+  "email": "facundobatista1@gmail.com",
+  "price": 19999,
+  "price_label": "$19.999",
+  "cuotas_label": "",
+  "envio_label": "Después de pagar, mandanos tus datos y coordinamos el envío por mail.",
+  "mercadopago_link": "",
+  "google_verification": "VSSSG3Umhj-REkW_oCWKg2ydje0LBGqGqRIf3_LEahc",
+  "socials": [
+    {
+      "key": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/facundo.batista.oficial/"
+    },
+    {
+      "key": "tiktok",
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@facundobatista_"
+    },
+    {
+      "key": "youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@Facundo-Batista-filosofia"
+    },
+    {
+      "key": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61596395019042"
+    }
+  ],
+  "videos": []
+}
