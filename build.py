@@ -109,10 +109,11 @@ BOOK = {"@type": "Book", "@id": DOMAIN + "/productos/libro-libertad/#libro", "na
 def ld(*items): return {"@context": "https://schema.org", "@graph": list(items)}
 
 PRICE = CFG["price_label"]
+YT_EMBED = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU' + CFG["youtube_channel_id"][2:] + '" title="Últimos videos de Facundo Batista en YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
 
 buy_box = f"""
 <div class="compra">
-  <p class="precio">{PRICE}</p>
+  <p class="precio">{PRICE}</p><p class="precio-nota">{esc(CFG.get("price_note",""))}</p>
   <a class="btn" href="{buy_href()}">Comprar el libro</a>
   <p class="nota">Pagás con Mercado Pago · Envío incluido a todo el país</p>
 </div>"""
@@ -148,6 +149,12 @@ home = f"""
     <p>Ensayo filosófico · Tapa blanda · 174 páginas · 21 × 15 cm</p>
     {buy_box}
   </div>
+</section>
+
+<section class="caja ancho-video">
+  <h2>Últimos videos</h2>
+  {YT_EMBED}
+  <p><a href="/videos/">Ver más videos →</a></p>
 </section>
 
 <section class="caja centro">
@@ -212,20 +219,23 @@ page("/sobre-el-autor/", "Sobre el autor: Facundo Batista | Libertad",
      autor, ld({"@type": "ProfilePage", "mainEntity": {"@id": PERSON["@id"]}}, PERSON, BOOK), active="/sobre-el-autor/")
 
 # ---------- VIDEOS ----------
-vids = ""
-for v in CFG.get("videos", []):
-    if v.get("youtube"):
-        vids += f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{esc(v["youtube"])}" title="{esc(v.get("titulo",""))}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p>{esc(v.get("titulo",""))}</p></div>'
-    elif v.get("tiktok"):
-        vids += f'<a class="video tarjeta" href="{esc(v["tiktok"])}" target="_blank" rel="noopener"><h3>{esc(v.get("titulo","Video en TikTok"))}</h3><p>Ver en TikTok →</p></a>'
+yt_list = "UU" + CFG["youtube_channel_id"][2:]
+tt_user = CFG["tiktok_user"]
 canal = next((s["url"] for s in CFG["socials"] if s["key"] == "youtube"), "#")
 tt = next((s["url"] for s in CFG["socials"] if s["key"] == "tiktok"), "#")
+YT_EMBED = f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={yt_list}" title="Últimos videos de Facundo Batista en YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+TT_EMBED = f'<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@{tt_user}" data-unique-id="{tt_user}" data-embed-type="creator" style="max-width:780px;min-width:288px;"><section><a target="_blank" href="https://www.tiktok.com/@{tt_user}">@{tt_user} en TikTok</a></section></blockquote><script async src="https://www.tiktok.com/embed.js"></script>'
 videos = f"""
 <article class="texto ancho">
 <h1>Videos</h1>
-<p>Videos sobre filosofía, política y economía: temas polémicos, experimentos mentales y las ideas de <em>Libertad</em>.</p>
-<div class="videos">{vids or '<p class="nota">Pronto vas a encontrar acá los últimos videos.</p>'}</div>
-<div class="acciones"><a class="btn" href="{canal}" target="_blank" rel="noopener">Ver el canal de YouTube</a><a class="btn btn-sec" href="{tt}" target="_blank" rel="noopener">Ver TikTok</a></div>
+<p>Videos sobre filosofía, política y economía: temas polémicos, experimentos mentales y las ideas de <em>Libertad</em>. Se actualizan solos con lo último que subo.</p>
+<h2>YouTube</h2>
+<p class="nota">Últimos videos del canal. Usá la lista de arriba a la derecha del reproductor para ver los anteriores.</p>
+{YT_EMBED}
+<div class="acciones"><a class="btn" href="{canal}" target="_blank" rel="noopener">Ver el canal de YouTube</a></div>
+<h2 style="margin-top:48px">TikTok</h2>
+{TT_EMBED}
+<div class="acciones"><a class="btn btn-sec" href="{tt}" target="_blank" rel="noopener">Ver TikTok</a></div>
 </article>
 """
 page("/videos/", "Videos de Facundo Batista | Filosofía, política y economía",
@@ -257,7 +267,7 @@ comprar = f"""
 <article class="texto">
 <h1>Comprar Libertad</h1>
 <div class="pasos">
-  <div class="paso"><span>1</span><div><h3>Pagá con Mercado Pago</h3><p>Podés pagar con tarjeta, débito o dinero en cuenta. {esc(CFG.get("cuotas_label",""))}</p>{pagar}</div></div>
+  <div class="paso"><span>1</span><div><h3>Pagá con Mercado Pago</h3><p>Podés pagar con tarjeta, débito o dinero en cuenta. </p>{pagar}</div></div>
   <div class="paso"><span>2</span><div><h3>Mandanos tus datos de envío</h3><p>{esc(CFG["envio_label"])}</p><a class="btn btn-sec" href="{mailto}">Enviar mis datos por mail</a></div></div>
   <div class="paso"><span>3</span><div><h3>Recibí tu ejemplar</h3><p>Te confirmamos por mail cuando sale el envío.</p></div></div>
 </div>

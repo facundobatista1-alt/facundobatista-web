@@ -82,3 +82,8 @@ hr{border:0;border-top:1px solid var(--borde);margin:32px 0}
  .tres{grid-template-columns:1fr}
  .ficha-txt{position:static}
 }
+
+.precio-nota{margin:-8px 0 12px;color:var(--txt2);font-size:15px}
+.ancho-video{max-width:900px}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.tiktok-embed{margin:20px 0!important}

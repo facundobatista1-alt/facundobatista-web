@@ -1,11 +1,11 @@
 {
   "domain": "https://facundobatista.com.ar",
   "email": "facundobatista1@gmail.com",
-  "price": 19999,
-  "price_label": "$19.999",
+  "price": 27099,
+  "price_label": "$27.099",
   "cuotas_label": "",
   "envio_label": "El envío a todo el país ya está incluido en el precio. Después de pagar, mandanos tus datos y te confirmamos el despacho por mail.",
-  "mercadopago_link": "",
+  "mercadopago_link": "https://mpago.la/1G6hAaR",
   "google_verification": "VSSSG3Umhj-REkW_oCWKg2ydje0LBGqGqRIf3_LEahc",
   "socials": [
     {
@@ -29,5 +29,8 @@
       "url": "https://www.facebook.com/profile.php?id=61596395019042"
     }
   ],
-  "videos": []
+  "videos": [],
+  "price_note": "Envío incluido a todo el país",
+  "youtube_channel_id": "UCVZg9bytWsshi6xzgLFgQ8Q",
+  "tiktok_user": "facundobatista_"
 }
